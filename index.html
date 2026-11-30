@@ -19,7 +19,8 @@
   .topbar{ background:var(--green); color:#f3efe4; border-bottom:3px solid var(--gold); }
   .topbar .wrap{ max-width:960px; margin:0 auto; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
   .brand{ display:flex; align-items:center; gap:.9rem; }
-  .brand .logo{ width:64px; height:64px; flex:none; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+  .brand .logo{ width:52px; height:52px; flex:none; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+  .hero-logo{ display:block; margin:0 auto 1.4rem; width:min(360px, 82vw); height:auto; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
   .brand .name{ font-family:Georgia,serif; font-size:2.15rem; line-height:1.05; letter-spacing:.015em; }
   .brand .name em{ color:var(--gold); font-style:italic; }
   .brand .sub{ font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:#cfdcc9; margin-top:.3rem; }
@@ -106,6 +107,7 @@
 
 <header class="hero">
   <div class="wrap">
+    <img class="hero-logo" src="logo-final.webp" alt="Grant Pointe logo — gold lighthouse and pen nib, Lake City, Florida">
     <h1>Grant writing for the little guys — <span class="accent">done honestly.</span></h1>
     <p class="lede">Grant writing and funding research for small nonprofits, churches, volunteer fire departments, food banks, and small towns — right here in North Florida.</p>
     <p class="who">Grant Pointe is a service of Firepointe Alliance LLC, run by Allison Dore of Lake City — a local business owner and commissioned Florida notary you can meet in person, not a voice on the internet.</p>
