@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Pointe — Grant Writing &amp; Funding Research in North Florida</title>
+<meta name="description" content="Grant Pointe, a service of Firepointe Alliance LLC in Lake City, Florida, provides grant writing and funding research for small nonprofits, churches, volunteer fire departments, food banks, and small towns. Flat fees quoted in writing. Never a percentage. Never a guarantee.">
+<style>
+  :root{
+    --ink:#1d2a22; --green:#1f4633; --green2:#2e5e3f; --gold:#c9a227;
+    --paper:#faf8f3; --card:#ffffff; --line:#ddd6c6; --muted:#5a665e;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--paper); line-height:1.6; }
+  h1,h2,h3{ font-family:Georgia,'Times New Roman',serif; }
+  a{ color:var(--green2); }
+
+  /* Top bar */
+  .topbar{ background:var(--green); color:#f3efe4; border-bottom:3px solid var(--gold); }
+  .topbar .wrap{ max-width:960px; margin:0 auto; padding:1rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .brand{ display:flex; align-items:center; gap:.9rem; }
+  .brand .logo{ width:64px; height:64px; flex:none; filter:drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+  .brand .name{ font-family:Georgia,serif; font-size:2.15rem; line-height:1.05; letter-spacing:.015em; }
+  .brand .name em{ color:var(--gold); font-style:italic; }
+  .brand .sub{ font-size:.78rem; letter-spacing:.22em; text-transform:uppercase; color:#cfdcc9; margin-top:.3rem; }
+  .topbar a{ color:#f3efe4; text-decoration:none; font-weight:600; }
+  .topbar a:hover{ text-decoration:underline; }
+  @media (max-width:560px){ .brand .name{ font-size:1.7rem; } .brand .logo{ width:52px; height:52px; } }
+
+  /* Hero */
+  .hero{ background:linear-gradient(160deg, var(--green) 0%, var(--green2) 70%, #3a7050 100%); color:#fff; }
+  .hero .wrap{ max-width:960px; margin:0 auto; padding:3.2rem 1.25rem 2.8rem; }
+  .hero h1{ font-size:2.7rem; line-height:1.15; margin:0 0 .6rem; }
+  .hero h1 .accent{ color:var(--gold); }
+  .hero p.lede{ font-size:1.2rem; max-width:640px; margin:0 0 1rem; color:#eef2e8; }
+  .hero p.who{ max-width:640px; margin:0 0 1.6rem; color:#d8e2d2; font-size:1rem; }
+  .cta{ display:flex; gap:.7rem; flex-wrap:wrap; }
+  .btn{ display:inline-block; padding:.75rem 1.4rem; border-radius:8px; text-decoration:none; font-weight:700; font-size:1rem; }
+  .btn-gold{ background:var(--gold); color:#231d05; }
+  .btn-gold:hover{ background:#dbb434; }
+  .btn-ghost{ border:2px solid #eef2e8; color:#fff; }
+  .btn-ghost:hover{ background:rgba(255,255,255,.12); }
+
+  /* Trust strip */
+  .trust{ background:#f1ebdb; border-bottom:1px solid var(--line); }
+  .trust .wrap{ max-width:960px; margin:0 auto; padding:.8rem 1.25rem; display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; justify-content:center; font-weight:700; color:var(--green); font-size:.98rem; }
+
+  main{ max-width:960px; margin:0 auto; padding:2.2rem 1.25rem 3rem; }
+  h2{ font-size:1.55rem; color:var(--green); margin:2.4rem 0 .9rem; }
+  h2:first-child{ margin-top:0; }
+
+  /* Cards */
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  .card{ background:var(--card); border:1px solid var(--line); border-top:4px solid var(--green2); border-radius:10px; padding:1.1rem 1.2rem; box-shadow:0 1px 3px rgba(29,42,34,.06); }
+  .card h3{ margin:.1rem 0 .45rem; font-size:1.15rem; color:var(--green); }
+  .card p{ margin:0; }
+
+  /* Serve chips */
+  .chips{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{ background:#e9efe6; border:1px solid #cdd8c6; color:var(--green); border-radius:999px; padding:.35rem .9rem; font-weight:600; font-size:.95rem; }
+
+  /* Plain-language list */
+  .plain{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.2rem 1.4rem; }
+  .plain ul{ margin:0; padding-left:1.3rem; }
+  .plain li{ margin-bottom:.6rem; }
+  .plain li:last-child{ margin-bottom:0; }
+
+  /* Steps */
+  .steps{ counter-reset:step; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+  .step{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.2rem; position:relative; }
+  .step::before{ counter-increment:step; content:counter(step); display:flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%; background:var(--gold); color:#231d05; font-weight:800; font-family:Georgia,serif; margin-bottom:.6rem; }
+  .step h3{ margin:0 0 .4rem; font-size:1.08rem; color:var(--green); }
+  .step p{ margin:0; font-size:.97rem; }
+
+  /* Never-do callout */
+  .never{ background:#fdf3e3; border:1px solid #ecd9ac; border-left:6px solid var(--gold); border-radius:10px; padding:1.2rem 1.4rem; }
+  .never h2{ margin-top:0; color:#7a5c07; }
+  .never p{ font-size:1.08rem; margin:0; }
+
+  /* Contact */
+  .contact{ background:var(--green); color:#f3efe4; border-radius:12px; padding:1.6rem 1.6rem; margin-top:2.6rem; text-align:center; }
+  .contact h2{ color:#fff; margin:0 0 .5rem; }
+  .contact p{ margin:.3rem 0; }
+  .contact a{ color:var(--gold); font-weight:700; text-decoration:none; }
+  .contact a:hover{ text-decoration:underline; }
+  .contact .big{ font-size:1.35rem; }
+
+  footer{ max-width:960px; margin:0 auto; padding:0 1.25rem 2.2rem; font-size:.9rem; color:var(--muted); text-align:center; }
+  @media (max-width:560px){ .hero h1{ font-size:2.1rem; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <img class="logo" src="logo-emblem.webp" alt="Grant Pointe logo — lighthouse and pen nib in a gold circle">
+      <div>
+        <div class="name">Grant <em>Pointe</em></div>
+        <div class="sub">Firepointe Alliance LLC &middot; Lake City, Florida</div>
+      </div>
+    </div>
+    <div><a href="tel:+13862690756">(386) 269-0756</a></div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Grant writing for the little guys — <span class="accent">done honestly.</span></h1>
+    <p class="lede">Grant writing and funding research for small nonprofits, churches, volunteer fire departments, food banks, and small towns — right here in North Florida.</p>
+    <p class="who">Grant Pointe is a service of Firepointe Alliance LLC, run by Allison Dore of Lake City — a local business owner and commissioned Florida notary you can meet in person, not a voice on the internet.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="tel:+13862690756">Call (386) 269-0756</a>
+      <a class="btn btn-ghost" href="mailto:firepointealliance@gmail.com">Email us</a>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <span>Flat fees, in writing</span>
+    <span>Never a percentage</span>
+    <span>Never a guarantee</span>
+    <span>First conversation free</span>
+  </div>
+</div>
+
+<main>
+
+  <h2>What we do</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Funding search</h3>
+      <p>We research federal, state, foundation, and corporate programs your organization actually qualifies for, and tell you honestly which ones are worth your time.</p>
+    </div>
+    <div class="card">
+      <h3>Grant writing</h3>
+      <p>Letters of intent, full proposals, budgets, and supporting documents, written from your organization's real facts and submitted on deadline.</p>
+    </div>
+    <div class="card">
+      <h3>Deadline management</h3>
+      <p>A calendar of your opportunities so nothing lapses — renewals, reports, and cycles, tracked for you.</p>
+    </div>
+  </div>
+
+  <h2>Who we serve</h2>
+  <div class="chips">
+    <span class="chip">Small nonprofits</span>
+    <span class="chip">Churches</span>
+    <span class="chip">Volunteer fire departments</span>
+    <span class="chip">Food banks &amp; pantries</span>
+    <span class="chip">Small towns</span>
+    <span class="chip">Animal shelters</span>
+    <span class="chip">Youth &amp; senior programs</span>
+  </div>
+
+  <h2>How we charge — in plain language</h2>
+  <div class="plain">
+    <ul>
+      <li><strong>Flat fees, quoted in writing before work starts.</strong> You pay for professional work, the same way you'd pay an accountant or an attorney.</li>
+      <li><strong>We never take a percentage of a grant.</strong> Percentage fees violate the ethics codes of the Grant Professionals Association and are not allowed under federal cost rules.</li>
+      <li><strong>We never guarantee funding.</strong> No honest grant writer can. Roughly one in five competitive applications gets funded. What we guarantee is the work: researched, verified, professionally written, and submitted on time.</li>
+    </ul>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>Conversation first</h3>
+      <p>No fee for the first talk.</p>
+    </div>
+    <div class="step">
+      <h3>Written quote</h3>
+      <p>Scope, price, and timeline in a short agreement — you sign before any money changes hands.</p>
+    </div>
+    <div class="step">
+      <h3>You see the drafts</h3>
+      <p>Every fact is verified with you before submission. Nothing is invented, ever.</p>
+    </div>
+    <div class="step">
+      <h3>Submitted on deadline</h3>
+      <p>Filed on time, with proof. You receive a copy of everything filed.</p>
+    </div>
+  </div>
+
+  <div class="never">
+    <h2>What we will never do</h2>
+    <p>Charge you to &ldquo;unlock&rdquo; a grant. Promise you&rsquo;ll get the money. Ask you to pay by gift card, wire, or cash app. Pressure you to sign today.</p>
+  </div>
+
+  <div class="contact">
+    <h2>Talk it over — the first conversation is free</h2>
+    <p class="big"><a href="tel:+13862690756">(386) 269-0756</a></p>
+    <p><a href="mailto:firepointealliance@gmail.com">firepointealliance@gmail.com</a></p>
+    <p>Firepointe Alliance LLC dba Grant Pointe &middot; Lake City, Florida</p>
+  </div>
+
+</main>
+
+<footer>Firepointe Alliance LLC dba Grant Pointe &middot; Lake City, Florida</footer>
+
+</body>
+</html>
